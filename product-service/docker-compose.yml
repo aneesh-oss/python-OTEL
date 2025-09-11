@@ -21,6 +21,9 @@ services:
     networks:
       - micro_network
     restart: always
+    env_file:
+      - .env
+    
 
   product-db:
     container_name: cproduct_dbase

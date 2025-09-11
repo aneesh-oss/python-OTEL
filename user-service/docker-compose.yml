@@ -21,6 +21,8 @@ services:
     networks:
       - micro_network
     restart: always
+    env_file:
+      - .env
 
   user-db:
     container_name: cuser_dbase

@@ -1,0 +1,175 @@
+# version: '3.8'
+
+# volumes:
+#   userdb_vol:
+#   productdb_vol:
+#   orderdb_vol:
+
+# networks:
+#   micro_network:
+#     external: true
+
+# services:
+#   otel-collector:
+#     container_name: cotel-collector
+#     image: otel/opentelemetry-collector:latest
+#     command: ["--config=/etc/otelcol/config.yaml"]
+#     ports:
+#       - "4317:4317"   # OTLP gRPC
+#       - "4318:4318"   # OTLP HTTP
+#     volumes:
+#       - ./otel_config.yaml:/etc/otelcol/config.yaml
+#     networks:
+#       - micro_network
+#     restart: always
+
+#   user-api:
+#     container_name: cuser-service
+#     build:
+#       context: ./user-service
+#     # image: aneei/py-user-service:latest
+#     ports:
+#       - "5001:5001"
+#     depends_on:
+#       - user-db
+#       - otel-collector
+#     networks:
+#       - micro_network
+#     restart: always
+#     environment:
+#       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+#       - OTEL_METRICS_EXPORTER=otlp
+#       - OTEL_LOGS_EXPORTER=otlp
+#       - OTEL_RESOURCE_ATTRIBUTES=service.name=user-api
+
+#   user-db:
+#     container_name: cuser_dbase
+#     image: mysql:8
+#     ports:
+#       - "32000:3306"
+#     environment:
+#       MYSQL_ROOT_PASSWORD: pfm_dc_2020
+#       MYSQL_DATABASE: user
+#       MYSQL_USER: cloudacademy
+#       MYSQL_PASSWORD: pfm_2020
+#     networks:
+#       - micro_network
+#     volumes:
+#       - userdb_vol:/var/lib/mysql
+
+#   product-api:
+#     container_name: cproduct-service
+#     build:
+#       context: ./product-service
+#     # image: aneei/py-product-service:latest
+#     ports:
+#       - "5002:5002"
+#     depends_on:
+#       - product-db
+#       - otel-collector
+#     networks:
+#       - micro_network
+#     restart: always
+#     environment:
+#       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+#       - OTEL_METRICS_EXPORTER=otlp
+#       - OTEL_LOGS_EXPORTER=otlp
+#       - OTEL_RESOURCE_ATTRIBUTES=service.name=product-api
+
+#   product-db:
+#     container_name: cproduct_dbase
+#     image: mysql:8
+#     ports:
+#       - "32001:3306"
+#     environment:
+#       MYSQL_ROOT_PASSWORD: pfm_dc_2020
+#       MYSQL_DATABASE: product
+#       MYSQL_USER: cloudacademy
+#       MYSQL_PASSWORD: pfm_2020
+#     networks:
+#       - micro_network
+#     volumes:
+#       - productdb_vol:/var/lib/mysql
+
+#   order-api:
+#     container_name: corder-service
+#     build:
+#       context: ./order-service
+#     # image: aneei/py-order-service:latest
+#     ports:
+#       - "5003:5003"
+#     depends_on:
+#       - order-db
+#       - otel-collector
+#     networks:
+#       - micro_network
+#     restart: always
+#     environment:
+#       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+#       - OTEL_METRICS_EXPORTER=otlp
+#       - OTEL_LOGS_EXPORTER=otlp
+#       - OTEL_RESOURCE_ATTRIBUTES=service.name=order-api
+
+#   order-db:
+#     container_name: corder_dbase
+#     image: mysql:8
+#     ports:
+#       - "32002:3306"
+#     environment:
+#       MYSQL_ROOT_PASSWORD: pfm_dc_2020
+#       MYSQL_DATABASE: order
+#       MYSQL_USER: cloudacademy
+#       MYSQL_PASSWORD: pfm_2020
+#     networks:
+#       - micro_network
+#     volumes:
+#       - orderdb_vol:/var/lib/mysql
+
+#   frontend-app:
+#     container_name: cfrontend-app
+#     build:
+#       context: ./frontend
+#     # image: aneei/py-frontend:latest
+#     ports:
+#       - "5000:5000"
+#     depends_on:
+#       - otel-collector
+#     networks:
+#       - micro_network
+#     restart: always
+#     environment:
+#       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+#       - OTEL_METRICS_EXPORTER=otlp
+#       - OTEL_LOGS_EXPORTER=otlp
+#       - OTEL_RESOURCE_ATTRIBUTES=service.name=frontend-app
+# version: '3.8'
+
+services:
+  otel-collector:
+  # localhost:
+    container_name: cotel-collector
+    image: otel/opentelemetry-collector:latest
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+    command: ["--config=/etc/otelcol/config.yaml"]
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    volumes:
+      - ./otel_config.yaml:/etc/otelcol/config.yaml
+
+    networks:
+      - micro_network
+    restart: always
+
+networks:
+  micro_network:
+    external: true
+
+
+#     # environment:
+#     #   - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
+#     # restart: always

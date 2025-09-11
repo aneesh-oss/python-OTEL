@@ -20,6 +20,8 @@ services:
     networks:
       - micro_network
     restart: always
+    env_file:
+      - .env
 
   order-db:
     container_name: corder_dbase

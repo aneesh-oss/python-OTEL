@@ -22,6 +22,12 @@ services:
     networks:
       - micro_network
     restart: always
+    # environment:
+    #   - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+    #   - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+    #   - OTEL_METRICS_EXPORTER=otlp
+    #   - OTEL_LOGS_EXPORTER=otlp
+    #   - OTEL_RESOURCE_ATTRIBUTES=service.name=user-api
 
   user-db:
     container_name: cuser_dbase
@@ -49,6 +55,12 @@ services:
     networks:
       - micro_network
     restart: always
+    # environment:
+    #   - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+    #   - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+    #   - OTEL_METRICS_EXPORTER=otlp
+    #   - OTEL_LOGS_EXPORTER=otlp
+    #   - OTEL_RESOURCE_ATTRIBUTES=service.name=product-api
 
   product-db:
     container_name: cproduct_dbase
@@ -76,6 +88,12 @@ services:
     networks:
       - micro_network
     restart: always
+    # environment:
+    #   - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+    #   - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+    #   - OTEL_METRICS_EXPORTER=otlp
+    #   - OTEL_LOGS_EXPORTER=otlp
+    #   - OTEL_RESOURCE_ATTRIBUTES=service.name=order-api
 
   order-db:
     container_name: corder_dbase
@@ -101,3 +119,26 @@ services:
     networks:
       - micro_network
     restart: always
+    env_file:
+      - .env
+    # environment:
+    #   - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+    #   - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+    #   - OTEL_METRICS_EXPORTER=otlp
+    #   - OTEL_LOGS_EXPORTER=otlp
+    #   - OTEL_RESOURCE_ATTRIBUTES=service.name=frontend-app
+  
+  # otel-collector:
+  #   container_name: cotel-collector
+  #   image: otel/opentelemetry-collector:latest
+  #   volumes:
+  #     - ../otel_config.yaml:/etc/otel/config.yaml
+  #   command: ["--config=/etc/otel/config.yaml"]
+  #   ports:
+  #     - "4317:4317"   # OTLP gRPC receiver
+  #     - "4318:4318"   # OTLP HTTP receiver
+  #     - "8888:8888"   # Health check endpoint
+  #   networks:
+  #     - micro_network
+  #   restart: always
+      

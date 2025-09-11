@@ -1,0 +1,123 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+
+exporters:
+  # Debug exporter (instead of deprecated logging)
+  # debug:
+  #   verbosity: detailed
+
+  otlphttp/newrelic:
+    endpoint: https://otlp.nr-data.net:4318
+    headers:
+      api-key: "5b3c738c91170cdd1febd7d1865a243bFFFFNRAL"
+    
+  debug:
+    verbosity: detailed
+    # compression: gzip
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/newrelic, debug]
+      # exporters: [debug, otlphttp]
+
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/newrelic, debug]
+      # exporters: [debug, otlphttp]
+
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/newrelic, debug]
+      # exporters: [debug, otlphttp]
+
+# receivers:
+#   otlp:
+#     protocols:
+#       grpc:
+#       http:
+
+# processors:
+#   batch:
+
+# exporters:
+#   # Debug exporter (optional)
+#   logging:
+#     verbosity: detailed
+#     # loglevel: info
+
+#   # Send telemetry to New Relic
+#   otlphttp:
+#     endpoint: https://otlp.nr-data.net:4318
+#     headers:
+#       api-key: 5b3c738c91170cdd1febd7d1865a243bFFFFNRAL
+#       Content-Type: application/json
+#     compression: gzip
+
+# service:
+#   pipelines:
+#     traces:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [otlphttp, debug]
+
+#     metrics:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [otlphttp, debug]
+
+#     logs:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [otlphttp, debug]
+
+
+# receivers:
+#   otlp:
+#     protocols:
+#       grpc:
+#       http:
+
+# processors:
+#   batch:
+
+# exporters:
+#   # Logs locally for debugging
+#   logging:
+#     loglevel: info
+
+#   # Send all telemetry to New Relic via OTLP HTTP
+#   otlphttp:
+#     endpoint: https://otlp.nr-data.net:4318
+#     headers:
+#       api-key: "5b3c738c91170cdd1febd7d1865a243bFFFFNRAL"   
+#     compression: on
+
+# service:
+#   pipelines:
+#     traces:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [logging, otlphttp]
+
+#     metrics:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [logging, otlphttp]
+
+#     logs:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [logging, otlphttp]
